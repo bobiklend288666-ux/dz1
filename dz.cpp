@@ -1,83 +1,80 @@
-
 #include <iostream>
 #include <windows.h>
 using namespace std;
 
-// Функция для вычисления факториала
-double factorial(int n) {
-    double f = 1; // Начальное значение факториала
-
-    // Перемножаем числа от 1 до n
-    for (int i = 1; i <= n; i++) {
-        f = f * i;
-    }
-
-    return f; // Возвращаем факториал
-}
-
-int main() {
+int main() 
+{
     SetConsoleCP(CP_UTF8);
     SetConsoleOutputCP(CP_UTF8);
-    char type;
-    int n, k;
-    double result;
+    cout << "=====  ЗАДАНИЕ 1 =====" << endl;
 
-    // Выводим меню
-    cout << "A - Размещения " << "\n";
-    cout << "C - Сочетания" << "\n";
-    cout << "P - Перестановки" << "\n";
-
-    // Вводим тип задачи
-    cout << "Выберите тип задачи: ";
-    cin >> type;
-
-    // Вводим количество элементов
-    cout << "Введите n: ";
-    cin >> n;
-
-    // Проверяем значение n
-    if (n < 0 || n > 20) {
-        cout << "Ощибка! n должно быть от 1 до 20.";
-        return 0;
-    }
-
-    // Если выбраны перестановки
-    if (type == 'P' || type == 'p') {
-        result = factorial(n);
-    }
-    else {
-        // Вводим количество выбираемых элементов
-        cout << "Введите К: ";
-        cin >> k;
-
-        // Проверяем значение k
-        if (k < 0 || k > n) {
-            cout << "Ощибка! k должно быть от 0 до n.";
-            return 0;
-        }
-
-        // Размещения: A(n,k) = n! / (n-k)!
-        if (type == 'A' || type == 'a') {
-            result = factorial(n) / factorial(n - k);
-        }
-
-        // Сочетания: C(n,k) = n! / (k! * (n-k)!)
-        else if (type == 'C' || type == 'c') {
-            result = factorial(n) /
-                (factorial(k) * factorial(n - k));
-        }
-
-        // Проверяем правильность типа задачи
-        else {
-            cout << "Неправильный тип задачи!";
-            return 0;
+    cout << "1.1 P(x) - простое число: ";
+    for (int x = 1; x <= 10; x++) {
+        if (x >= 2) {
+            bool prime = true;
+            for (int i = 2; i < x; i++) {
+                if (x % i == 0) {
+                    prime = false;
+                    break;
+                }
+            }
+            if (prime) cout << x << " ";
         }
     }
 
-    // Выводим результат
-    cout << "Результат: " << result << endl;
+    cout << "\n1.2 Q(x) - делиться на 3: ";
+    for (int x = 1; x <= 10; x++) {
+        if (x % 3 == 0) cout << x << " ";
+    }
+
+    cout << "\n1.3 R(x) - x >= 7: ";
+    for (int x = 1; x <= 10; x++) {
+        if (x >= 7) cout << x << " ";
+    }
+    cout << "\n\n===== ЗАДАНИЕ 2 =====" << endl;
+
+    for (int task = 1; task <= 5; task++) {
+        cout << "2." << task << ": ";
+        for (int x = 1; x <= 10; x++) {
+            bool P = (x % 2 == 0);
+            bool Q = (x > 6);
+            bool result = false;
+
+            switch (task) {
+            case 1: result = P && Q; break;
+            case 2: result = P || Q; break;
+            case 3: result = !P; break;
+            case 4: result = !Q; break;
+            case 5: result = !(P && Q); break;
+            }
+
+            if (result) cout << x << " ";
+        }
+        cout << endl;
+    }
+    cout << "\n===== ЗАДАНИЕ 3 =====" << endl;
+
+    for (int task = 1; task <= 5; task++) {
+        cout << "3." << task << ": ";
+
+        for (int x = -10; x <= 10; x++) {
+            bool P = (x > 0);
+            bool Q = (x * x < 25);
+            bool R = (x % 4 == 0);
+            bool result = false;
+
+            switch (task) {
+            case 1: result = P && Q; break;
+            case 2: result = P || R; break;
+            case 3: result = !P && Q; break;
+            case 4: result = (P || Q) && R; break;
+            case 5: result = !(P && Q && R); break;
+            }
+
+            if (result) cout << x << " ";
+        }
+        cout << endl;
+    }
 
     return 0;
-
-    //double хранит большие числа, но с ограниченной точностью. Для небольших значений n, например до 20
 }
